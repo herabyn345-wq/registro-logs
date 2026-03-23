@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registro de Logs</title>
+</head>
+<body>
+
+<h2>Registro de Logs</h2>
+
+<form id="logForm">
+    <input type="text" id="mensaje" placeholder="Escribe un log" required>
+    <button type="submit">Guardar</button>
+</form>
+
+<ul id="listaLogs"></ul>
+
+<script>
+    const form = document.getElementById("logForm");
+    const lista = document.getElementById("listaLogs");
+
+    form.addEventListener("submit", function(e){
+        e.preventDefault();
+        const mensaje = document.getElementById("mensaje").value;
+
+        const li = document.createElement("li");
+        li.textContent = mensaje;
+
+        lista.appendChild(li);
+
+        form.reset();
+    });
+</script>
+
+</body>
+</html>
